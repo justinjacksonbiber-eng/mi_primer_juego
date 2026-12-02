@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2048 — Juego Web Responsivo</title>
+    <link rel="stylesheet" href="./styles/main.css" />
+    <script defer src="./scripts/gameLogic.js"></script>
+    <script defer src="./scripts/main.js"></script>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <main class="game-shell">
+        <header class="game-header">
+          <div class="brand">
+            <h1 class="brand-title">2048</h1>
+            <p class="brand-subtitle">Une fichas iguales hasta llegar a 2048</p>
+          </div>
+
+          <section class="scores" aria-label="Marcadores">
+            <div class="score-card">
+              <span class="score-label">Puntos</span>
+              <span id="score-value" class="score-number">0</span>
+            </div>
+            <div class="score-card">
+              <span class="score-label">Mejor</span>
+              <span id="best-score-value" class="score-number score-number--best">0</span>
+            </div>
+          </section>
+        </header>
+
+        <section class="toolbar" aria-label="Acciones de partida">
+          <p id="status-text" class="status-text" aria-live="polite">
+            Usa flechas, WASD o desliza sobre el tablero.
+          </p>
+          <button id="new-game-btn" type="button" class="btn btn-primary">
+            Nueva partida
+          </button>
+        </section>
+
+        <section class="board-container" aria-label="Tablero de juego 2048">
+          <div
+            id="game-board"
+            class="board"
+            role="grid"
+            aria-label="Tablero 4 por 4"
+          ></div>
+
+          <div
+            id="game-overlay"
+            class="board-overlay"
+            hidden
+            aria-live="assertive"
+          >
+            <h2 id="overlay-title" class="overlay-title"></h2>
+            <p id="overlay-message" class="overlay-message"></p>
+            <div class="overlay-actions">
+              <button
+                id="continue-btn"
+                type="button"
+                class="btn btn-secondary"
+                hidden
+              >
+                Seguir jugando
+              </button>
+              <button
+                id="overlay-restart-btn"
+                type="button"
+                class="btn btn-primary"
+              >
+                Jugar de nuevo
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="touch-controls" aria-label="Controles en pantalla">
+          <button
+            type="button"
+            class="btn btn-pad"
+            data-direction="up"
+            aria-label="Mover arriba"
+          >
+            ▲
+          </button>
+          <div class="touch-controls-row">
+            <button
+              type="button"
+              class="btn btn-pad"
+              data-direction="left"
+              aria-label="Mover izquierda"
+            >
+              ◀
+            </button>
+            <button
+              type="button"
+              class="btn btn-pad"
+              data-direction="down"
+              aria-label="Mover abajo"
+            >
+              ▼
+            </button>
+            <button
+              type="button"
+              class="btn btn-pad"
+              data-direction="right"
+              aria-label="Mover derecha"
+            >
+              ▶
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="game-footer">
+        <span>Controles: Flechas · WASD · Táctil</span>
+        <span>Diseño Mobile-First (375px · 768px · 1440px)</span>
+      </footer>
+    </div>
+  </body>
+</html>

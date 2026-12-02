@@ -1,0 +1,438 @@
+/*
+ * Estilos Mobile-First para el juego 2048.
+ * Todas las medidas de estructura y layout usan unidades relativas (rem, em, %, vw, dvh, clamp, min).
+ */
+
+:root {
+  color-scheme: dark;
+  --bg-page: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-board: #334155;
+  --bg-cell-empty: #475569;
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-text: #0f172a;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: hidden;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+/* Regla adaptativa obligatoria para imágenes y elementos multimedia */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.page-wrapper {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.game-shell,
+.game-footer {
+  width: min(100%, 30rem);
+  margin-inline: auto;
+}
+
+.game-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+/* Cabecera con Flexbox y envoltura segura */
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.brand {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.brand-subtitle {
+  margin: 0.25rem 0 0;
+  font-size: clamp(0.75rem, 2.8vw, 0.9375rem);
+  color: var(--text-muted);
+}
+
+.scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.score-card {
+  min-width: 4.75rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  text-align: center;
+}
+
+.score-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.score-number {
+  display: block;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.score-number--best {
+  color: var(--accent-hover);
+}
+
+/* Barra de estado y acción */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.status-text {
+  margin: 0;
+  flex: 1 1 12rem;
+  font-size: clamp(0.78rem, 3vw, 0.92rem);
+  color: var(--text-muted);
+}
+
+.btn {
+  border: none;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 150ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:focus-visible {
+  outline: 0.1875rem solid var(--accent-hover);
+  outline-offset: 0.125rem;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  border: 0.0625rem solid var(--text-muted);
+}
+
+/* Contenedor del tablero y overlay */
+.board-container {
+  position: relative;
+  width: 100%;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.375rem, 1.8vw, 0.75rem);
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: clamp(0.45rem, 2vw, 0.875rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-board);
+  touch-action: none;
+  user-select: none;
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-cell-empty);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 6vw, 2.25rem);
+  line-height: 1;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.tile--3digits {
+  font-size: clamp(1.05rem, 5vw, 1.9rem);
+}
+
+.tile--4digits {
+  font-size: clamp(0.875rem, 4.1vw, 1.55rem);
+}
+
+.tile--new {
+  animation: tile-pop 180ms ease-out;
+}
+
+.tile--merged {
+  animation: tile-merge 200ms ease-out;
+}
+
+/* Paleta de colores por valor */
+.tile[data-value="2"] {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.tile[data-value="4"] {
+  background-color: #fde68a;
+  color: #0f172a;
+}
+
+.tile[data-value="8"] {
+  background-color: #fb923c;
+  color: #ffffff;
+}
+
+.tile[data-value="16"] {
+  background-color: #f97316;
+  color: #ffffff;
+}
+
+.tile[data-value="32"] {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.tile[data-value="64"] {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.tile[data-value="128"] {
+  background-color: #eab308;
+  color: #0f172a;
+}
+
+.tile[data-value="256"] {
+  background-color: #ca8a04;
+  color: #ffffff;
+}
+
+.tile[data-value="512"] {
+  background-color: #10b981;
+  color: #0f172a;
+}
+
+.tile[data-value="1024"] {
+  background-color: #06b6d4;
+  color: #0f172a;
+}
+
+.tile[data-value="2048"] {
+  background-color: #8b5cf6;
+  color: #ffffff;
+}
+
+.tile[data-value="super"] {
+  background-color: #ec4899;
+  color: #ffffff;
+}
+
+/* Overlay de victoria / derrota */
+.board-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-lg);
+  background-color: rgba(15, 23, 42, 0.86);
+  text-align: center;
+}
+
+.board-overlay[hidden] {
+  display: none;
+}
+
+.overlay-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  color: var(--accent-hover);
+}
+
+.overlay-message {
+  margin: 0;
+  font-size: clamp(0.9rem, 3.5vw, 1.05rem);
+  color: var(--text-main);
+}
+
+.overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.625rem;
+  width: min(100%, 20rem);
+}
+
+/* Botonera direccional táctil */
+.touch-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.25rem;
+}
+
+.touch-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.btn-pad {
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+.btn-pad:hover {
+  background-color: var(--bg-board);
+}
+
+/* Pie de página */
+.game-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 0.0625rem solid var(--bg-surface);
+  font-size: clamp(0.75rem, 2.6vw, 0.875rem);
+  color: var(--text-muted);
+}
+
+@keyframes tile-pop {
+  0% {
+    transform: scale(0.75);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes tile-merge {
+  0% {
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile--new,
+  .tile--merged,
+  .btn {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Breakpoint Tablet (768px = 48rem) */
+@media (min-width: 48rem) {
+  .game-shell,
+  .game-footer {
+    width: min(90vw, 33rem);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: auto;
+  }
+}
+
+/* Breakpoint Escritorio (1440px = 90rem) */
+@media (min-width: 90rem) {
+  .game-shell,
+  .game-footer {
+    width: min(80vw, 36rem);
+  }
+
+  .touch-controls {
+    display: none;
+  }
+}
